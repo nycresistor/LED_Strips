@@ -89,7 +89,7 @@ const uint8_t LANE_BLUE_TAB[12] = {
     11,    2,     0,
     12+6,  12+3,  24+8,
     24+4,  36+10, 36+6,
-    48+11, 48+7,  48+1,
+    48+11, 48+8,  48+1,
 };
 
 void cspike_set_lane_A(CSpike* b, uint8_t which, uint16_t value) {
