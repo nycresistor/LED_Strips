@@ -63,6 +63,18 @@ same voltage as the MY9221s (I use a 74HCT244 buffer).
 The LEDs will illuminate brightly at 3.3V, but you may want higher voltages if you're planning to use these for
 lighting applications.
 
+### Warm and cool white
+
+The two white columns aren't one warm and one cool. They swap every row: on even rows column A is cool
+and column B is warm, on odd rows column A is warm and column B is cool. To light all the warm LEDs,
+set column A on odd rows and column B on even rows.
+
+### 3.3V logic
+
+Running the board at 5V, an ESP32-S3 driving CKI and SDI directly at 3.3V worked fine for us with no
+level shifter. That's below the 0.7*VCC input high spec, so it may not hold for every board. Use the
+buffer if you see glitches.
+
 ## Arduino library for controlling the LED board
 
 This repository now includes an Arduino library! The simplest way to install it is to copy the "ColorSpike_LED" directory in the Arduino folder into your local Arduino library folder. It includes a simple example that will exercise the red, green, and blue LEDs. If you're using a 3.3V micrcontroller (which is most of them nowadays) be sure to use some form of 3.3V->5V level shifter.
